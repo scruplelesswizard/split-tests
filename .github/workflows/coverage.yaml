@@ -217,8 +217,8 @@ jobs:
           PY
 
       - name: Upload coverage report
-        # Fork PRs have no access to secrets, so only upload from this repo.
-        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        # Fork and Dependabot PRs have no access to secrets, so skip the upload.
+        if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')
         uses: codecov/codecov-action@v7
         with:
           files: coverage/cobertura.xml
